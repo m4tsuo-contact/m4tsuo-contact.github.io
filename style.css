@@ -138,3 +138,31 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
   .price td.yen{grid-column:2;grid-row:1;text-align:right}
   .price tbody td:not(.yen){grid-column:1/-1;grid-row:2;color:var(--sub);font-size:14px}
 }
+
+/* ヒーロー：右にPCとスマホの画面 */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,64px);align-items:center}
+.hero-text h1{max-width:none}
+.devices{position:relative;aspect-ratio:10/7.4;isolation:isolate}
+.devices::before{content:"";position:absolute;inset:14% -8% -8% 12%;background:var(--tint);border-radius:36px;z-index:-1}
+.laptop{position:absolute;left:0;top:4%;width:84%}
+.laptop .screen{background:var(--main);border-radius:14px 14px 0 0;padding:3% 3% 2.4%;box-shadow:0 30px 50px -30px rgba(34,48,74,.55)}
+.laptop .screen img{border-radius:4px;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.laptop .base{height:clamp(10px,1.6vw,18px);margin:0 -6%;background:linear-gradient(#cfd6e2,#aeb8c8);border-radius:0 0 14px 14px;position:relative}
+.laptop .base::after{content:"";position:absolute;left:42%;right:42%;top:0;height:35%;background:#9aa5b8;border-radius:0 0 8px 8px}
+.phone{position:absolute;width:24%;background:var(--ink);border-radius:20px;padding:2.2% 1.6%;box-shadow:0 24px 40px -22px rgba(34,48,74,.6)}
+.phone img{border-radius:13px;aspect-ratio:9/18;object-fit:cover;object-position:top;border-bottom:0}
+.phone.p1{right:10%;bottom:0}
+.phone.p2{right:-2%;bottom:10%;width:21%}
+
+/* 作品カード：PC画面にスマホ画面を重ねる */
+.shot{position:relative;background:var(--tint);padding:16px 16px 0;border-bottom:1px solid var(--line);overflow:hidden}
+.shot>img{border-radius:8px 8px 0 0;box-shadow:0 10px 24px -18px rgba(34,48,74,.5);border-bottom:0}
+.shot .phone{width:30%;right:8px;bottom:-18%;border-radius:16px;padding:3% 2%}
+.shot .phone img{border-radius:10px}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .devices{max-width:560px;width:100%;margin:0 auto}
+  .devices::before{inset:12% -4% -6% 6%}
+}
+.work dl{align-content:start}
