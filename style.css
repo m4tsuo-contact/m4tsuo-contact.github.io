@@ -129,3 +129,12 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
 @media (max-width:640px){.scope dl{grid-template-columns:minmax(0,1fr)}.scope dd{margin-bottom:8px}}
 .price tbody th{white-space:nowrap}
 @media (max-width:640px){.price tbody th{white-space:normal}}
+
+/* 料金は右揃え（見出しもそろえる） */
+.price thead th.yen{text-align:right}
+@media (max-width:640px){
+  .price tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+  .price tbody th{grid-column:1;grid-row:1}
+  .price td.yen{grid-column:2;grid-row:1;text-align:right}
+  .price tbody td:not(.yen){grid-column:1/-1;grid-row:2;color:var(--sub);font-size:14px}
+}
