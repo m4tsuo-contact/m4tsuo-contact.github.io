@@ -201,3 +201,25 @@ h2{position:relative}
 .teacher>*{position:relative}
 .teacher::before{content:"";position:absolute;right:-80px;bottom:-80px;width:280px;height:280px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%231a9a76'%3E%3Ccircle cx='100' cy='52' r='48'/%3E%3Ccircle cx='100' cy='148' r='48'/%3E%3Ccircle cx='52' cy='100' r='48'/%3E%3Ccircle cx='148' cy='100' r='48'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 @media (max-width:700px){.hsteps::before{border-left-color:var(--green)}.hero::before,.hero::after{width:200px;height:200px}}
+
+/* ===== 仕上がりの共通基準 ===== */
+/* セクションの余白とボタンの高さをそろえる */
+.btn:not(.sm){min-height:52px}
+/* フッター：店名・住所・営業時間・メニュー・注意書き */
+.site-ft{background:var(--ft-bg);color:var(--ft-sub);padding:48px max(5vw,16px) 28px;font-size:14px}
+.ft-in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.18)}
+.ft-brand strong{display:block;font-size:18px;color:#fff;margin-bottom:8px}
+.ft-brand p{margin:0;line-height:1.8}
+.ft-nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-content:flex-start}
+.ft-nav a{color:#fff;text-decoration:none}
+.ft-nav a:hover{text-decoration:underline}
+.ft-notes{max-width:1120px;margin:18px auto 0;font-size:12px;line-height:1.8}
+.ft-notes p{margin:0}
+@media (max-width:600px){.site-ft{padding-bottom:96px}}
+
+:root{--ft-bg:#0b8a66;--ft-sub:#d6efe5}
+.band{padding:clamp(64px,8vw,104px) max(5vw,16px)}
+/* 見出しの上の小さなラベル（他の2作品とそろえる） */
+.label{display:inline-block;font-size:13px;font-weight:700;color:var(--green);background:var(--card);border:2px solid var(--green);border-radius:999px;padding:1px 14px;margin-bottom:12px}
+.teacher .label{color:#fff;background:transparent;border-color:rgba(255,255,255,.6)}
+.hero .pill{max-width:100%;white-space:normal;line-height:1.6}

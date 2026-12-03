@@ -197,3 +197,24 @@ form.sent .fields{display:none}
 .axis li::before{background:var(--green)}
 .faq summary::before{color:var(--green)}
 .agree input{accent-color:#2f6a3a}
+
+/* ===== 仕上がりの共通基準 ===== */
+/* セクションの余白とボタンの高さをそろえる */
+.btn:not(.sm){min-height:52px}
+/* フッター：店名・住所・営業時間・メニュー・注意書き */
+.site-ft{background:var(--ft-bg);color:var(--ft-sub);padding:48px max(5vw,16px) 28px;font-size:14px}
+.ft-in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.18)}
+.ft-brand strong{display:block;font-size:18px;color:#fff;margin-bottom:8px}
+.ft-brand p{margin:0;line-height:1.8}
+.ft-nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-content:flex-start}
+.ft-nav a{color:#fff;text-decoration:none}
+.ft-nav a:hover{text-decoration:underline}
+.ft-notes{max-width:1120px;margin:18px auto 0;font-size:12px;line-height:1.8}
+.ft-notes p{margin:0}
+@media (max-width:600px){.site-ft{padding-bottom:96px}}
+
+:root{--ft-bg:#9a6033;--ft-sub:#f1e2d2}
+.band{padding:clamp(64px,8vw,104px) max(5vw,16px)}
+.scenes{padding-top:clamp(120px,12vw,160px)}
+@media (max-width:760px){.scenes{padding-top:clamp(64px,8vw,104px)}}
+.ft-brand strong{font-family:"Shippori Mincho B1",serif}

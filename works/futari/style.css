@@ -191,3 +191,28 @@ html{scroll-padding-top:72px}
 .mob .btn{background:var(--yellow);color:#fff}
 @media (max-width:900px){.hd nav{display:none}.hd .btn.sm{margin-left:auto}}
 @media (max-width:700px){.hero-row{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:460px}}
+
+/* ===== 仕上がりの共通基準 ===== */
+/* セクションの余白とボタンの高さをそろえる */
+.btn:not(.sm){min-height:52px}
+/* フッター：店名・住所・営業時間・メニュー・注意書き */
+.site-ft{background:var(--ft-bg);color:var(--ft-sub);padding:48px max(5vw,16px) 28px;font-size:14px}
+.ft-in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 48px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.18)}
+.ft-brand strong{display:block;font-size:18px;color:#fff;margin-bottom:8px}
+.ft-brand p{margin:0;line-height:1.8}
+.ft-nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-content:flex-start}
+.ft-nav a{color:#fff;text-decoration:none}
+.ft-nav a:hover{text-decoration:underline}
+.ft-notes{max-width:1120px;margin:18px auto 0;font-size:12px;line-height:1.8}
+.ft-notes p{margin:0}
+@media (max-width:600px){.site-ft{padding-bottom:96px}}
+
+:root{--ft-bg:#112b55;--ft-sub:#c3cee0}
+.page section{padding:clamp(64px,8vw,104px) max(5vw,16px)}
+/* ヒーローの絵を大きく、背景の面を付けて他の2作品とそろえる */
+.hero-row{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,64px);margin-bottom:clamp(24px,3vw,40px)}
+.hero-pic svg{width:100%;height:auto;display:block}
+.coach{grid-template-columns:160px minmax(0,1fr)}
+.coach svg{width:160px;height:160px}
+@media (max-width:700px){.hero-row{grid-template-columns:minmax(0,1fr)}.coach{grid-template-columns:minmax(0,1fr)}.coach svg{width:120px;height:120px}}
