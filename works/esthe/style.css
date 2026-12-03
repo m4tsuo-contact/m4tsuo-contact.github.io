@@ -218,3 +218,11 @@ form.sent .fields{display:none}
 .scenes{padding-top:clamp(120px,12vw,160px)}
 @media (max-width:760px){.scenes{padding-top:clamp(64px,8vw,104px)}}
 .ft-brand strong{font-family:"Shippori Mincho B1",serif}
+
+/* 写真素材（Unsplash）とunDrawのイラスト */
+.hero-img{display:block;width:100%;height:clamp(320px,42vw,540px);object-fit:cover;object-position:60% 55%}
+.ther .avatar{width:100%;max-width:300px;height:auto;justify-self:center;border-radius:50%;background:var(--greige)}
+@media (max-width:760px){.ther .avatar{max-width:180px;order:-1}}
+
+.split-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;margin-top:28px;border:6px solid rgba(255,255,255,.9)}
+@media (max-width:760px){.split-photo{aspect-ratio:16/10;margin-bottom:8px}}

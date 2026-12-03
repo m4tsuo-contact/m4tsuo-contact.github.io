@@ -57,30 +57,10 @@
       <a class="btn soft" href="#who">コースと月謝を見る</a>
     </div>
     <small>さくら台駅 北口から徒歩4分</small>
-    <svg viewBox="0 0 1000 320" aria-hidden="true">
-      <defs>
-        <linearGradient id="pn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#14a37b"/><stop offset="1" stop-color="#0b8a66"/></linearGradient>
-        <g id="n"><ellipse rx="10" ry="7.5" transform="rotate(-20)"/><rect x="7.5" y="-44" width="3" height="44"/></g>
-      </defs>
-      <g stroke="#d5ccbb" stroke-width="2"><path d="M0 60h1000M0 76h1000M0 92h1000M0 108h1000M0 124h1000"/></g>
-      <g fill="#f7a234"><use href="#n" x="120" y="108"/><use href="#n" x="210" y="92"/><use href="#n" x="760" y="76"/><use href="#n" x="880" y="60"/></g>
-      <g fill="#9b8cf2"><use href="#n" x="300" y="124"/><use href="#n" x="820" y="100"/></g>
-      <!-- 窓 -->
-      <rect x="70" y="150" width="170" height="130" rx="14" fill="#fff" stroke="#e8dfcf" stroke-width="2"/>
-      <rect x="82" y="162" width="70" height="106" rx="7" fill="#ffffff"/><rect x="158" y="162" width="70" height="106" rx="7" fill="#ffffff"/>
-      <circle cx="200" cy="190" r="14" fill="#f7a234"/>
-      <!-- 鉢植え -->
-      <path d="M800 300h80l-10-58h-60z" fill="#9b8cf2"/>
-      <path d="M840 242c-4-30-24-46-44-48 2 24 18 40 44 48zM840 242c4-36 26-56 50-56-2 28-22 48-50 56zM840 242c0-30 6-50 2-74-14 18-14 48-2 74z" fill="#0b8a66"/>
-      <ellipse cx="500" cy="306" rx="250" ry="10" fill="#1f1f1f" opacity=".1"/>
-      <!-- ピアノ -->
-      <rect x="320" y="150" width="360" height="150" rx="14" fill="url(#pn)"/>
-      <rect x="320" y="150" width="360" height="8" rx="4" fill="#43b892"/>
-      <g transform="translate(430 104)"><rect width="140" height="80" rx="6" fill="#fff" stroke="#e8dfcf"/><g stroke="#cfc2ad" stroke-width="1.2"><path d="M12 22h116M12 28h116M12 34h116M12 40h116M12 46h116"/></g><g fill="#1f1f1f"><circle cx="34" cy="40" r="3.5"/><circle cx="56" cy="34" r="3.5"/><circle cx="78" cy="28" r="3.5"/><circle cx="100" cy="34" r="3.5"/></g><text x="12" y="66" font-family="Zen Maru Gothic, sans-serif" font-size="10" fill="#6a6377">きらきら星 変奏</text></g>
-      <rect x="336" y="208" width="328" height="52" rx="4" fill="#fff"/>
-      <g id="keys"></g>
-      <rect x="340" y="268" width="18" height="32" rx="3" fill="#086b4f"/><rect x="642" y="268" width="18" height="32" rx="3" fill="#086b4f"/>
-    </svg>
+    <figure class="hero-photo">
+      <img src="images/hero.jpg" width="1800" height="1189" alt="窓辺の光があたるピアノの鍵盤">
+      <svg class="notes" viewBox="0 0 220 120" aria-hidden="true"><g stroke="#d5ccbb" stroke-width="2"><path d="M0 40h220M0 54h220M0 68h220M0 82h220M0 96h220"/></g><g fill="#f7a234"><ellipse cx="40" cy="82" rx="9" ry="7" transform="rotate(-20 40 82)"/><rect x="47" y="40" width="3" height="42"/><ellipse cx="150" cy="54" rx="9" ry="7" transform="rotate(-20 150 54)"/><rect x="157" y="12" width="3" height="42"/></g><g fill="#9b8cf2"><ellipse cx="96" cy="96" rx="9" ry="7" transform="rotate(-20 96 96)"/><rect x="103" y="54" width="3" height="42"/></g></svg>
+    </figure>
   </section>
 
   <section class="band tabs-band center" id="who">
@@ -133,7 +113,9 @@
       <p class="label">教室の特長</p>
       <h2>個人教室だからできること</h2>
       <p class="lead">先生がひとりなので、決まりごとを生徒さんの都合に合わせやすいのが強みです。</p>
-      <div class="zigs">
+      <div class="feat-grid">
+        <figure class="feat-photo"><img src="images/lesson.jpg" width="1200" height="1800" alt="楽譜をのせたアップライトピアノのある部屋" loading="lazy"></figure>
+        <div class="zigs">
         <div class="zig">
           <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="10" fill="#fff" stroke="#1f1f1f" stroke-width="4"/><path d="M8 26h48" stroke="#1f1f1f" stroke-width="4"/><path d="M22 40l7 7 13-14" fill="none" stroke="#f7a234" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
           <div><h3>振替は月2回まで</h3><p>前日の20時までにLINEで連絡すれば、同じ月の空いている枠に移せます。急な発熱や部活の大会でも安心です。</p></div>
@@ -147,12 +129,13 @@
           <div><h3>発表会は参加自由</h3><p>年に1回、地域のホールで小さな発表会を開きます。出るかどうかは自由で、参加費は5,000円です。</p></div>
         </div>
       </div>
+  </div>
     </div>
   </section>
 
   <section class="band teacher center" id="teacher">
     <div class="narrow">
-      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60" fill="#fff"/><circle cx="60" cy="50" r="21" fill="#f6d8c4"/><path d="M37 50c0-17 10-27 23-27s23 10 23 27c-3-9-10-13-23-13s-20 4-23 13z" fill="#3b2c2c"/><path d="M37 50v24h8V52zM83 50v24h-8V52z" fill="#3b2c2c"/><path d="M22 114c4-22 20-34 38-34s34 12 38 34" fill="#f7a234"/></svg>
+      <img class="avatar" src="images/teacher.svg" width="220" height="168" alt="ピアノを教える講師のイラスト">
       <p class="label">講師紹介</p>
       <h2>講師からひとこと</h2>
       <blockquote>
@@ -235,16 +218,6 @@
 
 <script>
 {
-  // 鍵盤を描く
-  const g = document.getElementById('keys');
-  let k = '';
-  for (let x = 336 + 20.5; x < 664; x += 20.5) k += `<path d="M${x.toFixed(1)} 208v52" stroke="#e8dfcf"/>`;
-  const blackAt = [0, 1, 3, 4, 5];
-  for (let o = 0; o < 3; o++) for (const i of blackAt) {
-    const x = 336 + (o * 7 + i + 1) * 20.5 - 5;
-    if (x + 10 < 664) k += `<rect x="${x.toFixed(1)}" y="208" width="10" height="32" rx="2" fill="#1f1f1f"/>`;
-  }
-  g.innerHTML = k;
 
   // タブ切替
   const tabs = [...document.querySelectorAll('[role=tab]')];

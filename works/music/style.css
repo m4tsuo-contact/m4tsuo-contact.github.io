@@ -223,3 +223,20 @@ h2{position:relative}
 .label{display:inline-block;font-size:13px;font-weight:700;color:var(--green);background:var(--card);border:2px solid var(--green);border-radius:999px;padding:1px 14px;margin-bottom:12px}
 .teacher .label{color:#fff;background:transparent;border-color:rgba(255,255,255,.6)}
 .hero .pill{max-width:100%;white-space:normal;line-height:1.6}
+
+/* 写真素材（Unsplash）とunDrawのイラスト */
+.hero-photo{position:relative;max-width:1040px;margin:40px auto 0;padding-bottom:30px}
+.hero-photo img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;border-radius:28px;display:block;box-shadow:0 30px 50px -34px rgba(31,31,31,.5)}
+.hero-photo .notes{position:absolute;left:-10px;bottom:0;width:min(34%,240px);height:auto;background:var(--bg);border-radius:18px;padding:6px 10px}
+.feat-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start;text-align:left}
+.feat-photo{margin:0;position:sticky;top:96px}
+.feat-photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block}
+.feat-grid .zig,.feat-grid .zig:nth-child(even){grid-template-columns:110px minmax(0,1fr);text-align:left;padding:18px 0}
+.feat-grid .zig:nth-child(even) .pic{order:0}
+.feat-grid .pic{max-width:110px}
+.teacher .avatar{width:220px;height:auto;margin:0 auto 18px;background:#fff;border-radius:24px;padding:12px}
+@media (max-width:700px){.feat-grid{grid-template-columns:minmax(0,1fr)}.feat-photo{position:static}.feat-photo img{aspect-ratio:16/10}.feat-grid .zig,.feat-grid .zig:nth-child(even){grid-template-columns:72px minmax(0,1fr)}.feat-grid .pic{max-width:72px}.hero-photo img{aspect-ratio:16/10}}
+
+/* 背景の花びらが文字の上に重ならないように */
+.hero::before,.hero::after{z-index:0}
+.hero>*{z-index:1}
