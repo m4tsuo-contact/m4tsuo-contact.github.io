@@ -1,0 +1,115 @@
+/*
+VOICE: 誠実で分かりやすい。Webに詳しくない個人店のオーナーに話しかける
+IDEA: 作品をそのまま見せる「見本帳」。最初に作品、説明はあと
+PICTURE: 3作品のスクリーンショットを大きく並べる
+COLOUR/TYPE: ベース 白(7) / メイン 墨紺(2) / 差し色 オレンジ(1)・Zen Kaku Gothic New
+LAYOUT: 左揃えの1カラム。作品はカードで3列、料金は表、流れは番号付き
+*/
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --tint:#f1f4f8;
+  --ink:#1d2a44;
+  --sub:#5b6475;
+  --line:#e2e7ef;
+  --main:#22304a;
+  --accent:#e5642a;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{line-height:1.4;margin:0;font-weight:700;word-break:auto-phrase;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.in{max-width:1120px;margin:0 auto}
+.band{padding:clamp(56px,7vw,96px) max(5vw,16px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
+.lead{color:var(--sub);max-width:34em;margin-bottom:36px}
+.kicker{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
+/* あとで書き換える場所 */
+.fill{border-bottom:2px dashed var(--accent);padding:0 2px}
+
+.hd{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hd .in{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
+.logo{font-weight:700;text-decoration:none;white-space:nowrap}
+.hd nav{display:flex;gap:20px;margin-left:auto;font-size:14px}
+.hd nav a{text-decoration:none;color:var(--sub)}
+.hd nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#c94f1b}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--main);border:2px solid var(--main)}
+.btn.ghost:hover{background:var(--tint)}
+
+.hero{padding:clamp(56px,8vw,112px) max(5vw,16px) clamp(40px,5vw,64px)}
+.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.25;margin:14px 0 22px;max-width:16em}
+.hero p{color:var(--sub);max-width:32em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tags li{font-size:13px;background:var(--tint);border-radius:999px;padding:3px 14px}
+
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.work{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.work img{aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.work .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.work .cat{font-size:13px;color:var(--sub)}
+.work h3{font-size:19px;margin:2px 0 10px}
+.work dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0 0 18px;flex:1}
+.work dt{color:var(--sub);white-space:nowrap}
+.work dd{margin:0}
+.work .dots{display:flex;gap:6px;margin-bottom:14px}
+.work .dots span{width:18px;height:18px;border-radius:50%;border:1px solid var(--line)}
+.work a.btn{align-self:flex-start}
+.note{font-size:13px;color:var(--sub);margin-top:16px}
+
+.can{background:var(--tint)}
+.cans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cans div{background:#fff;border-radius:14px;padding:22px 24px}
+.cans h3{font-size:17px;margin-bottom:6px}
+.cans p{color:var(--sub);font-size:15px}
+
+.ai{background:var(--main);color:#fff}
+.ai .kicker{color:#f3a37d}
+.ai .lead{color:#c8d0de}
+.ai table{width:100%;border-collapse:collapse}
+.ai th,.ai td{text-align:left;padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.18);vertical-align:top}
+.ai thead th{font-size:14px;color:#c8d0de;font-weight:400}
+.ai tbody th{white-space:nowrap}
+.ai td{color:#e3e8f0}
+
+.price table{width:100%;border-collapse:collapse}
+.price th,.price td{padding:16px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.price thead th{font-size:14px;color:var(--main);border-bottom:2px solid var(--main)}
+.price td.yen{text-align:right;font-weight:700;white-space:nowrap}
+.price tr.pick{background:var(--tint)}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--main);padding-top:14px}
+.steps li::before{content:counter(s);display:block;font-size:28px;font-weight:700;line-height:1;color:var(--main);margin-bottom:8px}
+.steps h3{font-size:16px;margin-bottom:4px}
+.steps p{font-size:14px;color:var(--sub)}
+
+.contact{background:var(--tint)}
+.contact .box{background:#fff;border-radius:18px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;align-items:center}
+.contact .acts{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.contact .acts small{font-size:13px;color:var(--sub)}
+.ft{padding:28px max(5vw,16px);font-size:13px;color:var(--sub);text-align:center}
+
+@media (max-width:900px){
+  .hd nav{display:none}
+  .hd .btn{margin-left:auto}
+  .works{grid-template-columns:minmax(0,1fr);max-width:520px}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .cans,.contact .box{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .ai thead,.price thead{display:none}
+  .ai tr,.price tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .ai tr{border-color:rgba(255,255,255,.18)}
+  .ai th,.ai td,.price th,.price td{display:block;border:0;padding:2px 0}
+  .price td.yen{text-align:left}
+}

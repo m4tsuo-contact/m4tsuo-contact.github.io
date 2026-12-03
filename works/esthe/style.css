@@ -1,0 +1,199 @@
+/*
+VOICE: 静かで丁寧。売り込まず「ここで休んでいい」と伝える
+IDEA: 雑誌の特集ページ。全幅の静物画の上に、見出しのカードがそっと重なる
+PICTURE: 横長の棚に、たたんだタオル・小瓶・一枝の花・丸い灯り
+COLOUR/TYPE: ベース 白・生成り(7) / メイン キャラメルブラウン(2) / 差し色 グリーン(1)・Shippori Mincho B1 + Zen Kaku Gothic New
+LAYOUT: 重なるヒーロー、左見出し固定の2カラム、メニューは3枚のカード、流れは横の時間軸
+*/
+:root{
+  color-scheme:light;
+  --bg:light-dark(#ffffff,#1a1410);
+  --greige:light-dark(#f5efe5,#241c16);
+  --greige2:light-dark(#e9e1d3,#2f251d);
+  --ink:light-dark(#51311b,#f2e8dc);
+  --sub:light-dark(#7d6650,#c7b49f);
+  --line:light-dark(#e4d9c8,#40342a);
+  --main:#9a6033;
+  --rose:#9a6033;
+  --rose-ink:light-dark(#8a522a,#e3b07c);
+  --green:light-dark(#2f6a3a,#9fcfa6);
+  --card:light-dark(#ffffff,#211913);
+}
+:root,:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.95 "Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.02em;overflow-x:clip}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Shippori Mincho B1",serif;font-weight:700;line-height:1.5;margin:0;word-break:auto-phrase;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.band{padding:clamp(64px,8vw,110px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.lead{color:var(--sub);max-width:32em}
+.en{display:block;font-family:"Shippori Mincho B1",serif;font-size:14px;color:var(--rose-ink);margin-bottom:6px}
+
+.hd{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px)}
+.hd .in{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px)}
+.logo{font-family:"Shippori Mincho B1",serif;font-weight:700;font-size:20px;text-decoration:none;white-space:nowrap}
+.hd nav{display:flex;gap:24px;margin-left:auto;font-size:14px}
+.hd nav a{text-decoration:none;color:var(--sub)}
+.hd nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:2px;border:0;background:var(--ink);color:var(--bg);font:700 15px/1 "Zen Kaku Gothic New",sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--rose);color:#fff}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+.btn.line{background:transparent;color:var(--ink);border:1px solid currentColor}
+.btn.line:hover{background:var(--greige);color:var(--ink)}
+
+/* 重なるヒーロー */
+.hero{position:relative;background:var(--greige);padding-bottom:clamp(40px,6vw,80px)}
+.hero svg{width:100%;height:auto;min-height:300px;object-fit:cover}
+.hero .card{position:absolute;left:max(5vw,16px);bottom:-56px;width:min(520px,calc(100% - 32px));background:var(--card);padding:clamp(26px,4vw,44px);box-shadow:0 24px 48px -28px rgba(59,44,51,.35)}
+.hero .badge{font-size:13px;color:var(--rose-ink);border-bottom:1px solid currentColor}
+.hero h1{font-size:clamp(28px,3.6vw,42px);margin:16px 0}
+.hero p{color:var(--sub);font-size:15px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.first{margin-top:14px;font-size:14px}
+.first b{color:var(--rose-ink)}
+
+/* 3つの場面 */
+.scenes{padding-top:clamp(120px,12vw,160px)}
+.scenes .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line)}
+.scenes .row div{padding:28px 28px 0;border-left:1px solid var(--line)}
+.scenes .row div:first-child{border-left:0;padding-left:0}
+.scenes h3{font-size:18px;margin-bottom:8px}
+.scenes p{color:var(--sub);font-size:15px}
+
+/* 左見出し固定の2カラム */
+.split{background:var(--greige)}
+.split .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,80px);align-items:start}
+.split .head{position:sticky;top:96px}
+.prom{list-style:none;margin:0;padding:0}
+.prom li{padding:28px 0;border-top:1px solid var(--line)}
+.prom li:first-child{border-top:0;padding-top:0}
+.prom h3{font-size:20px;margin-bottom:8px}
+.prom p{color:var(--sub)}
+
+/* メニューカード */
+.menu .wrap>.lead{margin-bottom:44px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.mcard{display:flex;flex-direction:column;border:1px solid var(--line);padding:30px 26px;background:var(--card)}
+.mcard.rec{border:1.5px solid var(--rose);position:relative}
+.mcard.rec::before{content:"はじめての方におすすめ";position:absolute;top:-12px;left:24px;background:var(--rose);color:#fff;font-size:12px;padding:2px 12px}
+.mcard .min{font-size:13px;color:var(--sub)}
+.mcard h3{font-size:20px;margin:4px 0 12px}
+.mcard p.d{color:var(--sub);font-size:15px;flex:1}
+.mcard .yen{font-family:"Shippori Mincho B1",serif;font-size:26px;font-weight:700;margin-top:22px;padding-top:16px;border-top:1px solid var(--line);white-space:nowrap}
+.mcard .yen small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:13px;font-weight:400;color:var(--sub);margin-left:6px}
+.note{font-size:13px;color:var(--sub);margin-top:16px}
+.care{margin-top:40px;background:var(--greige);padding:24px 28px}
+.care h3{font-size:16px;margin-bottom:8px}
+.care ul{margin:0;padding-left:1.2em;font-size:14px;color:var(--sub)}
+
+/* 横の時間軸 */
+.flow{background:var(--greige)}
+.flow .lead{margin-bottom:48px}
+.axis{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.axis li{counter-increment:s;position:relative;padding:34px 22px 0 0;border-top:1px solid var(--ink)}
+.axis li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--rose)}
+.axis .t{display:block;font-size:13px;color:var(--rose-ink);margin-bottom:4px}
+.axis h3{font-size:18px;margin-bottom:6px}
+.axis p{color:var(--sub);font-size:14px}
+
+/* セラピスト */
+.ther .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,72px);align-items:center}
+.ther h3{font-size:20px;margin:6px 0 16px}
+.ther p+p{margin-top:14px}
+.ther svg{width:100%;max-width:300px;justify-self:center}
+
+/* FAQ */
+.faq .wrap{max-width:760px}
+.faq .lead{margin-bottom:36px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;display:flex;gap:16px;justify-content:space-between}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-family:"Shippori Mincho B1",serif;color:var(--rose-ink);flex:none}
+.faq summary span{flex:1}
+.faq summary::after{content:"＋";color:var(--sub)}
+.faq details[open] summary::after{content:"－"}
+.faq details p{padding:0 0 20px 32px;color:var(--sub)}
+
+/* 予約 */
+.reserve{background:var(--greige)}
+.reserve .lead{margin-bottom:36px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.way{background:var(--card);padding:24px 26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.way h3{font-size:18px}
+.way p{font-size:14px;color:var(--sub)}
+form{background:var(--card);padding:clamp(22px,3vw,36px)}
+form>.fields>h3{font-size:18px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.field{margin-bottom:16px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.req{color:#b23b3b;font-size:12px;margin-left:6px;white-space:nowrap}
+input,select,textarea{width:100%;font:16px/1.5 "Zen Kaku Gothic New",sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink);min-height:50px}
+input:focus,select:focus,textarea:focus{border-color:var(--rose);outline:1px solid var(--rose)}
+.err{color:#b23b3b;font-size:13px;min-height:1em;margin-top:2px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
+.agree input{width:20px;height:20px;min-height:0;margin-top:4px;accent-color:var(--rose);flex:none}
+form .btn{width:100%;margin-top:8px}
+.done{display:none;text-align:center;padding:16px 0}
+.done h3{margin-bottom:8px}
+form.sent .done{display:block}
+form.sent .fields{display:none}
+.info{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin-top:32px;font-size:14px}
+.info dt{color:var(--sub);white-space:nowrap}
+.info dd{margin:0}
+
+.ft{padding:36px 16px;text-align:center;font-size:12px;color:var(--sub)}
+.ft strong{display:block;font-family:"Shippori Mincho B1",serif;font-size:18px;color:var(--ink);margin-bottom:6px}
+.mob{display:none}
+
+@media (max-width:900px){
+  .hd nav{display:none}
+  .hd .btn{margin-left:auto}
+  .cards{grid-template-columns:minmax(0,1fr);max-width:520px}
+  .axis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+}
+@media (max-width:760px){
+  .hero .card{position:relative;left:auto;bottom:auto;margin:-40px 16px 0;width:auto}
+  .hero{padding-bottom:0}
+  .scenes{padding-top:clamp(64px,8vw,110px)}
+  .scenes .row{grid-template-columns:minmax(0,1fr)}
+  .scenes .row div{border-left:0;border-bottom:1px solid var(--line);padding:22px 0}
+  .split .wrap,.ther .wrap{grid-template-columns:minmax(0,1fr)}
+  .split .head{position:static}
+  .ther svg{max-width:180px;order:-1}
+  .ways,.grid2{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  body{padding-bottom:76px}
+  .axis{grid-template-columns:minmax(0,1fr)}
+  .mob{display:block;position:fixed;inset:auto 0 0 0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+  .mob .btn{width:100%}
+}
+
+
+/* メイン：キャラメルブラウンの帯 */
+.split,.ft{background:var(--main);color:#fff}
+.split h2,.split .prom h3,.ft strong{color:#fff}
+.split .lead,.split .prom p,.ft{color:#f1e2d2}
+.split .en{color:#e8dcc4}
+.split .prom li{border-top-color:rgba(255,255,255,.25)}
+.hero .card{border-top:3px solid var(--main)}
+.mcard.rec{border-color:var(--main)}
+.mcard.rec::before{background:var(--main)}
+.axis li{border-top-color:var(--main)}
+.care{border-left:4px solid var(--main)}
+/* 差し色：グリーンは予約ボタンと小さな印だけ */
+.en{color:var(--green)}
+.btn{background:#2f6a3a;color:#fff}
+.btn:hover{background:#24532d;color:#fff}
+.btn.line{background:transparent;color:var(--ink);border:1px solid currentColor}
+.btn.line:hover{background:var(--greige);color:var(--ink)}
+.axis li::before{background:var(--green)}
+.faq summary::before{color:var(--green)}
+.agree input{accent-color:#2f6a3a}

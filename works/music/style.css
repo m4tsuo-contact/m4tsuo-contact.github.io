@@ -1,0 +1,203 @@
+/*
+VOICE: やさしく、親しみやすく。保護者にも大人の再開組にも話しかける
+IDEA: 一冊の絵本のように、真ん中に沿って読み進める。五線が横に流れる
+PICTURE: 横長の五線譜の上に、窓辺のピアノと音符
+COLOUR/TYPE: ベース ベージュグレー・白(7) / メイン エメラルドグリーン(2) / 差し色 オレンジ(1)、紫はイラストだけ・Zen Maru Gothic
+LAYOUT: 中央揃え。子ども/大人のタブで中身を切替、特長はジグザグ、FAQは2列
+*/
+:root{
+  color-scheme:light;
+  --bg:#f5f2eb;
+  --beige:#ebe6db;
+  --ink:#1f1f1f;
+  --sub:#5c5a55;
+  --line:#dcd5c7;
+  --green:#0b8a66;
+  --green-l:#dff2ea;
+  --orange:#f7a234;
+  --purple:#9b8cf2;
+  --coral:#f7a234;
+  --coral-ink:#0b8a66;
+  --blue:#0b8a66;
+  --card:#ffffff;
+}
+:root,:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:700;line-height:1.4;margin:0;word-break:auto-phrase;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+.band{padding:clamp(60px,8vw,100px) max(5vw,16px)}
+.center{text-align:center}
+.narrow{max-width:760px;margin:0 auto}
+.wide{max-width:1040px;margin:0 auto}
+h2{font-size:clamp(24px,3.2vw,32px);margin-bottom:10px}
+.lead{color:var(--sub);max-width:32em;margin:0 auto 44px}
+.note{display:block;width:fit-content;margin:8px auto 0;font-size:24px;color:var(--coral);line-height:1}
+
+.hd{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(6px)}
+.hd .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px max(5vw,16px)}
+.hd nav{display:flex;gap:18px;font-size:14px}
+.hd nav a{text-decoration:none;color:var(--sub)}
+.hd nav a:hover{color:var(--ink)}
+.logo{font-weight:700;font-size:19px;text-decoration:none;white-space:nowrap}
+.hd .btn{justify-self:end}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:999px;border:0;background:var(--coral);color:#fff;font:700 16px/1 "Zen Maru Gothic",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#d2555a}
+.btn.sm{min-height:40px;padding:0 18px;font-size:14px}
+.btn.line{background:#06c755}
+.btn.line:hover{background:#05a948}
+.btn.soft{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+
+.hero{padding:clamp(40px,6vw,72px) max(5vw,16px) 0;text-align:center}
+.pill{display:inline-block;background:var(--beige);border-radius:999px;padding:4px 16px;font-size:14px}
+.hero h1{font-size:clamp(32px,5vw,54px);margin:18px auto 18px;max-width:14em}
+.hero p{color:var(--sub);max-width:30em;margin:0 auto}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:30px 0 8px}
+.hero small{display:block;color:var(--sub);font-size:14px}
+.hero svg{width:100%;max-width:1040px;height:auto;margin:36px auto 0}
+
+/* タブ */
+.tabs-band{background:var(--beige)}
+.tablist{display:inline-flex;background:var(--card);border-radius:999px;padding:6px;gap:4px;margin-bottom:36px}
+.tablist button{min-height:46px;padding:0 24px;border:0;border-radius:999px;background:none;color:var(--sub);font:700 16px "Zen Maru Gothic",sans-serif;cursor:pointer;white-space:nowrap}
+.tablist button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;text-align:left}
+.panel[hidden]{display:none}
+.box{background:var(--card);border-radius:24px;padding:28px}
+.box h3{font-size:18px;margin-bottom:12px}
+.box ul{margin:0;padding-left:1.2em}
+.box li+li{margin-top:6px}
+.course{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px dashed var(--line)}
+.course:last-of-type{border-bottom:0}
+.course b{display:block}
+.course span{font-size:14px;color:var(--sub)}
+.course .yen{font-weight:700;font-size:20px;white-space:nowrap;color:var(--coral-ink)}
+.small{font-size:13px;color:var(--sub);margin-top:16px;text-align:center}
+
+/* ジグザグ */
+.zig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding:28px 0}
+.zig:nth-child(even) .pic{order:2}
+.pic{background:var(--beige);border-radius:50%;aspect-ratio:1;max-width:260px;width:100%;justify-self:center;display:grid;place-items:center}
+.pic svg{width:46%}
+.zig h3{font-size:22px;margin-bottom:10px}
+.zig p{color:var(--sub)}
+
+/* 講師 */
+.teacher{background:var(--beige)}
+.teacher svg{width:120px;height:120px;margin:0 auto 18px}
+.teacher blockquote{margin:0 auto;max-width:34em;font-size:17px;line-height:2}
+.teacher blockquote p+p{margin-top:14px}
+.teacher .name{margin-top:20px;font-weight:700}
+.teacher .name span{display:block;font-weight:400;font-size:14px;color:var(--sub)}
+
+/* 横ステップ */
+.hsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s;position:relative}
+.hsteps::before{content:"";position:absolute;top:22px;left:12%;right:12%;border-top:2px dashed var(--line)}
+.hsteps li{counter-increment:s;position:relative;text-align:center}
+.hsteps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin:0 auto 14px;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;font-size:18px;box-shadow:0 0 0 6px var(--bg)}
+.hsteps h3{font-size:17px;margin-bottom:4px}
+.hsteps p{font-size:14px;color:var(--sub)}
+
+/* FAQ 2列 */
+.faqgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;text-align:left}
+.faqgrid details{background:var(--beige);border-radius:18px;padding:0 20px}
+.faqgrid summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:700;position:relative}
+.faqgrid summary::-webkit-details-marker{display:none}
+.faqgrid summary::after{content:"+";position:absolute;right:0;top:12px;font-size:22px;color:var(--coral-ink)}
+.faqgrid details[open] summary::after{content:"−"}
+.faqgrid details p{padding-bottom:16px;color:var(--sub);font-size:15px}
+
+/* 予約 */
+.contact{background:var(--beige)}
+.linecard{background:var(--card);border-radius:24px;padding:28px;margin-bottom:18px}
+.linecard p{color:var(--sub);margin-bottom:16px;font-size:15px}
+.or{display:flex;align-items:center;gap:14px;color:var(--sub);font-size:14px;margin:22px 0}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+form{background:var(--card);border-radius:24px;padding:clamp(20px,3vw,32px);text-align:left}
+.field{margin-bottom:16px}
+label,.legend{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.req{color:#c9484c;font-size:13px;margin-left:6px;white-space:nowrap}
+input,select,textarea{width:100%;font:16px/1.5 "Zen Maru Gothic",sans-serif;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);min-height:50px}
+input:focus,select:focus,textarea:focus{border-color:var(--coral);outline:none}
+fieldset{border:0;margin:0 0 16px;padding:0}
+.radios{display:flex;flex-wrap:wrap;gap:10px}
+.radios label{display:flex;align-items:center;gap:8px;font-weight:400;border:2px solid var(--line);border-radius:999px;padding:8px 16px;min-height:44px;margin:0;cursor:pointer}
+.radios input{width:18px;height:18px;min-height:0;accent-color:var(--coral)}
+.radios label:has(input:checked){border-color:var(--coral)}
+.err{color:#c9484c;font-size:13px;min-height:1em;margin-top:2px}
+form .btn{width:100%}
+.done{display:none;text-align:center;padding:16px 0}
+.done h3{margin-bottom:8px}
+form.sent .done{display:block}
+form.sent .fields{display:none}
+.info{margin-top:36px;font-size:15px;color:var(--sub)}
+.info b{color:var(--ink)}
+
+.ft{padding:32px 16px;text-align:center;font-size:13px;color:var(--sub)}
+.ft strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.mob{display:none}
+
+@media (max-width:900px){
+  .hd nav{display:none}
+  .hd .in{grid-template-columns:1fr auto}
+}
+@media (max-width:700px){
+  .panel,.zig,.faqgrid{grid-template-columns:minmax(0,1fr)}
+  .zig:nth-child(even) .pic{order:0}
+  .pic{max-width:180px}
+  .zig{text-align:center}
+  .hsteps{grid-template-columns:minmax(0,1fr);gap:0}
+  .hsteps::before{top:0;bottom:0;left:22px;right:auto;border-top:0;border-left:2px dashed var(--line)}
+  .hsteps li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 16px;text-align:left;padding-bottom:22px}
+  .hsteps li::before{grid-row:span 2;margin:0}
+}
+@media (max-width:600px){
+  body{padding-bottom:76px}
+  .tablist button{padding:0 16px}
+  .mob{display:block;position:fixed;inset:auto 0 0 0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+  .mob .btn{width:100%}
+}
+
+
+
+/* メイン：エメラルドグリーン */
+.hd{border-bottom:3px solid var(--green)}
+.teacher,.ft{background:var(--green);color:#fff}
+.teacher h2,.ft strong{color:#fff}
+.teacher .name span,.ft{color:#d6efe5}
+.tablist button[aria-selected=true]{background:var(--green);color:#fff}
+.hsteps li::before{background:var(--green)}
+.hsteps::before{border-top-color:var(--green)}
+.pill{color:var(--green);border:2px solid var(--green);background:var(--card);font-weight:700}
+.course .yen{color:var(--green)}
+.pic{background:var(--card)}
+.box,.faqgrid details,.linecard{background:var(--card)}
+.faqgrid summary::after{color:var(--green)}
+.radios input{accent-color:var(--green)}
+.radios label:has(input:checked){border-color:var(--green)}
+h2{position:relative}
+.tabs-band{background:var(--beige)}
+.contact{background:var(--beige)}
+/* 差し色：オレンジは予約ボタンだけ */
+.btn{background:var(--orange);color:#1f1f1f}
+.btn:hover{background:#e88f1c}
+.btn.line{background:#06c755;color:#fff}
+.btn.soft{background:#1f1f1f;color:#fff;border:0}
+.btn.soft:hover{background:#3a3a3a}
+/* 参考画像の花びらのような形を背景に */
+.hero{position:relative;overflow:hidden}
+.hero>*{position:relative}
+.hero::before,.hero::after{content:"";position:absolute;width:360px;height:360px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%23ebe5d8'%3E%3Ccircle cx='100' cy='52' r='48'/%3E%3Ccircle cx='100' cy='148' r='48'/%3E%3Ccircle cx='52' cy='100' r='48'/%3E%3Ccircle cx='148' cy='100' r='48'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.hero::before{left:-120px;top:40px}
+.hero::after{right:-100px;top:-60px;width:300px;height:300px}
+.teacher{position:relative;overflow:hidden}
+.teacher>*{position:relative}
+.teacher::before{content:"";position:absolute;right:-80px;bottom:-80px;width:280px;height:280px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='%231a9a76'%3E%3Ccircle cx='100' cy='52' r='48'/%3E%3Ccircle cx='100' cy='148' r='48'/%3E%3Ccircle cx='52' cy='100' r='48'/%3E%3Ccircle cx='148' cy='100' r='48'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:700px){.hsteps::before{border-left-color:var(--green)}.hero::before,.hero::after{width:200px;height:200px}}
