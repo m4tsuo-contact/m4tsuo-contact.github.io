@@ -29,8 +29,6 @@ p{margin:0}
 h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
 .lead{color:var(--sub);max-width:34em;margin-bottom:36px}
 .kicker{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px}
-/* あとで書き換える場所 */
-.fill{border-bottom:2px dashed var(--accent);padding:0 2px}
 
 .hd{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .hd .in{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);max-width:none}
@@ -113,3 +111,10 @@ h2{font-size:clamp(24px,3vw,32px);margin-bottom:10px}
   .ai th,.ai td,.price th,.price td{display:block;border:0;padding:2px 0}
   .price td.yen{text-align:left}
 }
+
+/* ヘッダーをメインカラーに */
+.hd{background:var(--main);border-bottom:0}
+.logo{color:#fff}
+.hd nav a{color:#c8d0de}
+.hd nav a:hover{color:#fff}
+.contact .mail{font-weight:700;text-align:center;overflow-wrap:anywhere;margin-top:-4px}
